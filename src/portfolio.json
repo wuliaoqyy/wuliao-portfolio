@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "无聊",
+    "title": "无聊的作品集",
+    "subtitle": "信息与计算科学 · 代码与剪辑",
+    "intro": "包头师范学院信息与计算科学专业在读。平时用 Java、Vue 写课程项目，也拿 Python 搭过接口服务；喜欢把看到的画面剪成短片，最近在补 AI 相关的内容。",
+    "links": [
+      {
+        "label": "抖音",
+        "url": "https://v.douyin.com/ltZIMMd4Gtk/"
+      },
+      {
+        "label": "Gitee",
+        "url": "https://gitee.com/qyy_java2026/java-code"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "practice",
+      "name": "项目与实践",
+      "short": "项目",
+      "kind": "projects",
+      "intro": "把课上和自学的东西，做成能跑起来的东西。",
+      "items": [
+        {
+          "title": "图书管理系统",
+          "kicker": "2026.11 · SpringBoot + MyBatis + MySQL 8",
+          "summary": "为课程商城项目搭的书籍模块：把分类与书籍建成自关联树，用 MyBatis 完成整套增删改查，并让测试不再污染数据库。",
+          "metrics": [
+            {
+              "value": "6",
+              "label": "JUnit 用例全部通过"
+            }
+          ],
+          "chapters": [
+            {
+              "title": "面对的问题",
+              "text": "分类表 es_category 用 parent_id 自关联，一级分类 parent_id 为空，其余挂在二级；书籍表 es_book 通过 category_id 关联二级分类，一次查询要同时拿到书和它所属的分类。"
+            },
+            {
+              "title": "我的行动",
+              "text": "写 BookMapper 的 findAll、findById、insert、update、deleteById 与对应 XML，insert 用 useGeneratedKeys 回填自增主键；在 extend 包补一对一（书籍带分类）和一对多（分类下书籍）映射；测试写成插入后自删、更新后还原原值。"
+            },
+            {
+              "title": "结果与复盘",
+              "text": "6 个测试用例全部通过，es_book 保持初始 6 条数据没有残留。复盘：update 当时是全字段更新，动态 set 加 if 的判断还没做完；另外 yml 末尾一个孤立字符就让整套 YAML 解析失败，这种问题只能靠跑一遍才发现。"
+            }
+          ]
+        },
+        {
+          "title": "学生信息管理平台",
+          "kicker": "2026.11 · Vue3 + Element Plus + Vite",
+          "summary": "把课上给的 Vue 脚手架改造成能用的学生管理系统：表格增删改查、搜索、批量删除和二次确认弹窗。",
+          "chapters": [
+            {
+              "title": "面对的问题",
+              "text": "原始 src 里只有一个静态学生表格和登录表单，增删改查都要自己补；Element Plus 走的是 Vite 按需自动导入，组件和 ref 不能想当然地直接写。"
+            },
+            {
+              "title": "我的行动",
+              "text": "用 reactive 管表单和必填校验，computed 按学号、姓名过滤；批量删除加了勾选列，用 Set 去重后过滤；性别列用 el-tag 区分颜色，年龄列可排序；删除走 ElMessageBox 二次确认，弹窗样式写在全局 style 里，因为它挂在 body 上 scoped 不生效。"
+            },
+            {
+              "title": "结果与复盘",
+              "text": "npm run build 通过，本地勾选两行删除实测成功、控制台没有报错；源码打包成作业包并推到 Gitee。复盘：好几次都是改完没先跑起来验证，事后才发现弹窗样式没生效。"
+            }
+          ]
+        },
+        {
+          "title": "用户接口服务",
+          "kicker": "2026.11 · Python + FastAPI",
+          "summary": "用 FastAPI 写一个带参数校验的用户接口服务，跑通新增、查询、修改三条路径。",
+          "chapters": [
+            {
+              "title": "面对的问题",
+              "text": "想练熟请求模型、响应模型和异常返回，而不是只写一个能返回字符串的接口。"
+            },
+            {
+              "title": "我的行动",
+              "text": "用 Pydantic 定义 UserCreate、UserUpdate、UserOut，字段加长度限制和示例；POST /users 建用户，GET 和 PUT 按 id 操作；邮箱重复返回 400、id 不存在返回 404；更新时用 model_dump(exclude_unset=True) 只改客户端真正传了的字段。"
+            },
+            {
+              "title": "结果与复盘",
+              "text": "三个接口在 /docs 里都能直接试通。复盘：数据存在内存里，重启就清空，下一步该接真实数据库；根路径现在返回 404，是因为还没定义根路由。"
+            }
+          ]
+        },
+        {
+          "title": "Linux 服务器实践",
+          "kicker": "2026.12 · Ubuntu 20.04",
+          "summary": "在 Ubuntu 虚拟机上从零搭出一套可交付的服务器环境：账号权限、JDK、MySQL 与备份打包。",
+          "chapters": [
+            {
+              "title": "面对的问题",
+              "text": "要求用学号建独立账号和目录，还要验证权限边界——普通用户该被拒绝的地方必须真的报错，不能只是看起来对。"
+            },
+            {
+              "title": "我的行动",
+              "text": "建 dev 组与 stu47 账号，对比 su 与 sudo 的差异；chmod 750/640 后验证越权被拒；装 JDK11、配环境变量并跑通 HelloWorld；MySQL 8 调整认证插件、建库建表并 mysqldump 备份；最后 tar 打包并用 -C 解压还原。"
+            },
+            {
+              "title": "结果与复盘",
+              "text": "整套流程在自己机器上跑通，产物是完整的作业文档与终端截图。复盘：加进 sudo 组后必须重新登录才生效，这一步卡了挺久；vi 异常退出留下的 .swp 也踩过一次。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "科研项目",
+      "short": "科研",
+      "kind": "research",
+      "intro": "这一块先留白。",
+      "emptyConfirmed": true,
+      "items": []
+    },
+    {
+      "id": "campus",
+      "name": "社团与活动",
+      "short": "活动",
+      "kind": "awards",
+      "intro": "在学习之外，和同伴一起做过的事。",
+      "items": [
+        {
+          "title": "长征胜利 90 周年主题学习",
+          "kicker": "2026.10 · 芳华楼 #720 团小组",
+          "summary": "在团小组里参加纪念长征胜利 90 周年的主题学习，之后执笔完成一篇约 3000 字的学习心得。",
+          "result": "完成学习心得《以理想信念之光，照亮青年成长之路》，按班级文档格式排版后提交。"
+        }
+      ]
+    },
+    {
+      "id": "creation",
+      "name": "自媒体与创作",
+      "short": "创作",
+      "kind": "gallery",
+      "intro": "看到喜欢的画面，就想把它剪出来。",
+      "items": [
+        {
+          "title": "《我想见一个人》·《剑风传奇》剪辑",
+          "kicker": "2026.10.25 · 抖音",
+          "summary": "用《剑风传奇》里格斯与卡思嘉的画面剪的一支短片，配文只有一句「我想见一个人」，标签打了 #剑风传奇 #格斯 #卡思嘉。",
+          "url": "https://v.douyin.com/ltZIMMd4Gtk/",
+          "reflection": "后续会把 AI 相关的内容也放到这个账号上，剪辑和 AI 创作放在一起做。"
+        }
+      ]
+    }
+  ]
+}
