@@ -1,6 +1,16 @@
 # 无聊的作品集
 
-一个「纸上小岛」式的个人作品集。整站是一张可以走动的低多边形海岛，四个区域分别放项目、科研、活动和创作，点进去是展台与三章翻页的项目卡片。
+一个「纸上小岛」式的个人作品集：整站是一张可以走动的低多边形海岛，三套主题（森屿 / 沙洲 / 浅海），四个区域分别放项目、科研、活动和创作，走近展台可读三章翻页的项目卡片。
+
+**在线预览**：https://wuliaoqyy.github.io/wuliao-portfolio/
+
+![首页 · 森屿](docs/screenshots/01-island.jpg)
+
+## 截图
+
+| 项目展台与三章卡片 | 手机竖屏 |
+|---|---|
+| ![展台](docs/screenshots/02-exhibit.jpg) | ![手机](docs/screenshots/04-mobile.jpg) |
 
 ## 四个区域
 
@@ -17,7 +27,7 @@
 npm ci
 npm run dev      # http://127.0.0.1:5173
 npm run build    # 产出 dist/
-npm test         # 跑内容与导航的单元测试
+npm test         # 跑内容、导航与展台的单元测试（11 项）
 ```
 
 ## 内容怎么改
@@ -32,3 +42,11 @@ npm test         # 跑内容与导航的单元测试
 - `src/navigation.js`：区域切换与探索进度。
 - `src/audio.js`：环境音，用 WebAudio 合成，没有音频文件。
 - `src/style.css`：三套海岛主题（森林、沙洲、浅海）的配色。
+- `public/favicon.svg`：站点图标（品牌标 `t·`）。
+- `tests/`：`node --test` 单测（schema / navigation / exhibits）。
+- `.github/workflows/deploy.yml`：推 `main` 后 `npm ci → npm test → npm run build → 部署 GitHub Pages`。
+
+## 说明
+
+- 没有外部图片、字体、音频文件，所有图形由 three.js 和 Canvas 在浏览器里现算。
+- 除 three.js（MIT）与 Vite 等构建工具外，本项目自身代码采用 [MIT](LICENSE) 许可。
